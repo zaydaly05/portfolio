@@ -79,7 +79,11 @@ test("first run: every built-in section is copied into the empty database", asyn
 
 test("later runs read stored content and only seed what is missing", async () => {
   state.bulkOps.length = 0;
-  state.docs = [{ section: "projects", data: [{ name: "Stored In Db", github: "https://github.com/x/y" }] }];
+  // content patches already applied (they are covered by their own tests below)
+  state.docs = [
+    { section: "projects", data: [{ name: "Stored In Db", github: "https://github.com/x/y" }] },
+    { section: "_migrations", data: { applied: require("../lib/migrations").map((m) => m.id) } }
+  ];
   const data = await adminGet("/api/admin/portfolio");
   assert.equal(data.sections.projects[0].name, "Stored In Db");
   assert.equal(data.sections.faq.length, defaults.faq.length); // not stored yet -> default
@@ -253,4 +257,30 @@ test("stats: skill categories become Technologies Used and certifications become
   const data = await adminGet("/api/admin/portfolio");
   assert.deepEqual(data.sections.stats.map((s) => s.source), ["lines_of_code", "technologies", "commits", "internships"]);
   assert.equal(data.sections.stats[3].suffix, ""); // untouched
+});
+
+test("new projects and their skills are appended to stored content; nothing existing is changed or removed", async () => {
+  state.bulkOps.length = 0;
+  const mine = { name: "My renamed project", github: "https://github.com/zaydaly05/Gulf_Limousine_App", description: "my own text" };
+  const already = { name: "Already imported", github: "https://github.com/zaydaly05/ElSherifStore" };
+  state.docs = [
+    { section: "projects", data: [mine, already] },
+    { section: "technicalSkills", data: [{ category: "Databases", items: ["MySQL", "supabase"] }, { category: "Frameworks", items: ["React"] }] }
+  ];
+  const data = await adminGet("/api/admin/portfolio");
+  const projects = data.sections.projects;
+  assert.deepEqual(projects.slice(0, 2), [mine, already]); // existing entries first and untouched
+  assert.deepEqual(projects.slice(2).map((p) => p.github), ["https://github.com/zaydaly05/testCaseAIModel", "https://github.com/zaydaly05/mostafa-gamal-law"]);
+  assert.deepEqual(data.sections.technicalSkills[0].items, ["MySQL", "supabase"]); // already listed -> not repeated
+  assert.deepEqual(data.sections.technicalSkills[1].items, ["React", "scikit-learn", "Streamlit"]);
+
+  // applied once: a project the owner removes afterwards stays removed
+  const applied = state.bulkOps.find((o) => o.updateOne.filter.section === "_migrations").updateOne.update.$set.data.applied;
+  state.bulkOps.length = 0;
+  state.docs = [
+    { section: "projects", data: [mine] },
+    { section: "_migrations", data: { applied } }
+  ];
+  const again = await adminGet("/api/admin/portfolio");
+  assert.deepEqual(again.sections.projects, [mine]);
 });

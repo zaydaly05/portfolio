@@ -509,6 +509,33 @@ module.exports = {
         }
       ],
       "logoStyle": "square light"
+    },
+    {
+      "name": "Jira Test Case AI Model",
+      "period": "October 2026",
+      "stack": "Python, scikit-learn, Streamlit, Jira REST API, pytest, Playwright",
+      "image": "",
+      "github": "https://github.com/zaydaly05/testCaseAIModel",
+      "description": "Self-trained machine learning model that reads Jira user stories and writes the test cases for them, with no external AI API. A three-head TF-IDF + logistic regression classifier labels each acceptance criterion (functional, security, performance, usability and more), rule-based NLP extracts limits, fields and roles, and a test design engine produces boundary, negative and decision-table tests exported as pytest, Playwright, Gherkin, CSV or JSON. Trained on about 2,900 labeled requirements (0.76 cross-validated accuracy) and retrainable from corrections made in the Streamlit interface.",
+      "tag": "AI / Machine Learning"
+    },
+    {
+      "name": "Mostafa Gamal Law Firm Website & Client Portal",
+      "period": "October 2026",
+      "stack": "HTML5, CSS3, JavaScript, Supabase, PostgreSQL",
+      "image": "",
+      "github": "https://github.com/zaydaly05/mostafa-gamal-law",
+      "description": "Bilingual (Arabic and English) website for a criminal defence lawyer with a secure client portal. Clients sign in to follow their cases and download their documents, while the admin manages every case, client, status update and file. Built on Supabase Auth, PostgreSQL row-level security, private file storage and an Edge Function for registration.",
+      "tag": "Client Website"
+    },
+    {
+      "name": "El Sherif Store Website",
+      "period": "October 2026",
+      "stack": "HTML5, CSS3, JavaScript, Responsive RTL UI",
+      "image": "",
+      "github": "https://github.com/zaydaly05/ElSherifStore",
+      "description": "Arabic-first, right-to-left one-page website for a store selling AI tool and digital service subscriptions. Features an animated logo intro, product cards with detail modals and category filters, plan comparison tables, a find-your-tool recommender, a 3D carousel of customer reviews and WhatsApp buttons with pre-filled messages. All content lives in a single data file, with no build step.",
+      "tag": "Client Website"
     }
   ],
   "featuredStack": [
@@ -623,7 +650,9 @@ module.exports = {
         "Node.js",
         ".NET Core Web API",
         "JavaFX",
-        "Tailwind CSS"
+        "Tailwind CSS",
+        "scikit-learn",
+        "Streamlit"
       ]
     },
     {
@@ -634,7 +663,8 @@ module.exports = {
         "Firebase",
         "MySQL",
         "SQL Server",
-        "Room Database"
+        "Room Database",
+        "Supabase"
       ]
     },
     {
@@ -648,7 +678,9 @@ module.exports = {
         "XAMPP",
         "Docker",
         "Postman",
-        "Swagger"
+        "Swagger",
+        "Jira",
+        "Vercel"
       ]
     },
     {
