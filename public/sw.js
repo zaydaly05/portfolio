@@ -3,7 +3,7 @@
    Caches core static assets with Network-First strategy for code/HTML to prevent stale caching.
    ============================================ */
 
-const CACHE_NAME = "zayd-portfolio-v14";
+const CACHE_NAME = "zayd-portfolio-v15";
 const ASSETS_TO_CACHE = [
   "/",
   "/index.html",
@@ -11,12 +11,12 @@ const ASSETS_TO_CACHE = [
   "/skills",
   "/experience",
   "/contact",
-  "/styles.css?v=20261014",
+  "/styles.css?v=20261228",
   "/layout.js",
-  "/modals.js?v=20261014",
-  "/ui-effects.js?v=20261014",
-  "/site-content.js?v=20261014",
-  "/script.js?v=20261014",
+  "/modals.js?v=20261228",
+  "/ui-effects.js?v=20261228",
+  "/site-content.js?v=20261228",
+  "/script.js?v=20261228",
   "https://res.cloudinary.com/delnnzcph/image/upload/v1791135580/logo.jpg",
   "https://res.cloudinary.com/delnnzcph/image/upload/v1791135534/main-photo.jpg"
 ];

@@ -254,6 +254,8 @@
           <p class="meta">${escapeHtml(meta)}</p>
           <p class="home-project-desc">${escapeHtml(p.description || "")}</p>
           <div class="home-project-footer">
+            ${p.apkUrl ? `<a href="${escapeHtml(p.apkUrl)}" rel="noopener" class="btn-install-link">Install app (Android)</a>` : ""}
+            ${p.demoUrl ? `<a href="${escapeHtml(p.demoUrl)}" target="_blank" rel="noopener" class="btn-github-link">Live demo ↗</a>` : ""}
             ${p.github ? `<a href="${escapeHtml(p.github)}" target="_blank" rel="noopener" class="btn-github-link">GitHub Repo ↗</a>` : ""}
             <a href="/projects" class="home-project-more">Full Hub Details →</a>
           </div>
