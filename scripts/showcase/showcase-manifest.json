@@ -108,10 +108,10 @@
         "isWebRunnable": true
       }
     },
-    "Gulf_Limousine_App": {
+    "gulfLimousineApp": {
       "name": "Gulf Limousine Booking App",
-      "slug": "Gulf_Limousine_App",
-      "github": "https://github.com/zaydaly05/Gulf_Limousine_App",
+      "slug": "gulfLimousineApp",
+      "github": "https://github.com/zaydaly05/gulfLimousineApp",
       "status": "Completed",
       "updatedAt": "2026-10-04T01:05:00.000Z",
       "screenshots": [
