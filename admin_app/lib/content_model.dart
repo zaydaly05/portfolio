@@ -42,6 +42,8 @@ const List<SectionInfo> sections = [
       'stack': '',
       'image': '',
       'github': '',
+      'apkUrl': '',
+      'demoUrl': '',
       'description': '',
       'pdfReport': '',
       'tag': '',

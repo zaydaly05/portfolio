@@ -3156,6 +3156,26 @@ body:has(.modal:not(.hidden)) .ai-chat-widget {
   box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
 }
 
+.btn-install-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: #4f46e5;
+  border: 1px solid #4f46e5;
+  padding: 6px 14px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.btn-install-link:hover {
+  background: #4338ca;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
+}
+
 .btn-pdf-link {
   display: inline-flex;
   align-items: center;
@@ -5077,6 +5097,8 @@ textarea.invalid {
 
 .home-project-footer {
   display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
   align-items: center;
   justify-content: space-between;
   margin-top: auto;
@@ -6547,6 +6569,7 @@ body.no-scroll footer * {
   .filter-pill,
   .skill-tab,
   .btn-copy-chip,
+  .btn-install-link,
   .btn-github-link,
   .home-project-more {
     min-height: 44px;
@@ -6873,6 +6896,7 @@ body:has(.mobile-nav-overlay.open) .star-toast-popup {
   padding-top: 16px;
 }
 
+.project-card .btn-install-link,
 .project-card .btn-github-link,
 .project-card .btn-pdf-link {
   justify-content: center;
