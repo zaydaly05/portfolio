@@ -78,7 +78,7 @@ test("the sync finds new repos and creates one pending change; the cron needs it
   githubRepos = [
     { name: "brand-new-app", html_url: "https://github.com/zaydaly05/brand-new-app", description: "A brand new app", language: "Kotlin", topics: ["android"], created_at: "2026-10-01T09:00:00Z", fork: false, archived: false },
     { name: "forked-thing", html_url: "https://github.com/zaydaly05/forked-thing", description: "x", fork: true },
-    { name: "Gulf_Limousine_App", html_url: "https://github.com/zaydaly05/Gulf_Limousine_App", description: "already listed", fork: false }
+    { name: "gulfLimousineApp", html_url: "https://github.com/zaydaly05/gulfLimousineApp", description: "already listed", fork: false }
   ];
   await run(async (call) => {
     assert.equal((await call("GET", "/api/cron/sync")).status, 401);

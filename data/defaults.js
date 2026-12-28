@@ -133,7 +133,7 @@ module.exports = {
       "period": "July 2026",
       "stack": "Flutter, Dart, Firebase, REST API",
       "image": "https://res.cloudinary.com/delnnzcph/image/upload/v1791135561/app_icon.png",
-      "github": "https://github.com/zaydaly05/Gulf_Limousine_App",
+      "github": "https://github.com/zaydaly05/gulfLimousineApp",
       "apkUrl": "https://github.com/zaydaly05/gulfLimousineApp/releases/latest/download/gulf-limousine.apk",
       "demoUrl": "https://gulf-limousine-travel-1d4c7.web.app",
       "description": "Cross-platform luxury limousine reservation & fleet tracking mobile app featuring real-time driver allocation, vehicle selection, fare estimation, and client booking management.",

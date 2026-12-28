@@ -29,7 +29,7 @@ global.fetch = async (url, opts) => {
     return { ok: true, json: async () => ({ JavaScript: 3000, CSS: 800 }) };
   }
   if (u.startsWith("https://api.github.com/users/") && u.includes("/repos")) {
-    return { ok: true, json: async () => [repo("portfolio"), repo("cv-portfolio"), repo("Car_Rental_Website"), repo("zaydentity"), repo("random-experiment"), repo("Gulf_Limousine_App"), repo("EssmatPlastic"), repo("drNaglaBio"), repo("forked-lib", { fork: true })] };
+    return { ok: true, json: async () => [repo("portfolio"), repo("cv-portfolio"), repo("Car_Rental_Website"), repo("zaydentity"), repo("random-experiment"), repo("gulfLimousineApp"), repo("EssmatPlastic"), repo("drNaglaBio"), repo("forked-lib", { fork: true })] };
   }
   if (u.startsWith("https://api.github.com/users/")) {
     return { ok: true, json: async () => ({ login: "zaydaly05", avatar_url: "a", bio: "b", public_repos: 15, followers: 6, html_url: "https://github.com/zaydaly05" }) };
@@ -55,7 +55,7 @@ test("only repositories of Project Hub projects are listed, in the hub's order",
     assert.equal(res.status, 200);
     const names = body.topRepos.map((r) => r.name);
     // hub order, only the first four; portfolio, cv-portfolio and random-experiment never appear
-    assert.deepEqual(names, ["Gulf_Limousine_App", "EssmatPlastic", "drNaglaBio", "Car_Rental_Website"]);
+    assert.deepEqual(names, ["gulfLimousineApp", "EssmatPlastic", "drNaglaBio", "Car_Rental_Website"]);
     assert.equal(body.publicRepos, 15); // account stats are unchanged
     assert.equal(body.allRepos, undefined); // internal list is not exposed
     // 8 own repositories x 3800 bytes / 38 bytes per line; the fork is not counted

@@ -71,7 +71,7 @@ $data = [
             "period" => "July 2026",
             "stack" => "Flutter, Dart, Firebase, REST API",
             "image" => "/assets/gulf-limousine.jpg",
-            "github" => "https://github.com/zaydaly05/Gulf_Limousine_App",
+            "github" => "https://github.com/zaydaly05/gulfLimousineApp",
             "description" => "Cross-platform luxury limousine reservation & fleet tracking mobile app featuring real-time driver allocation, vehicle selection, fare estimation, and client booking management."
         ],
         [

@@ -29,3 +29,12 @@ test("the built-in content has the same links as the database patch", () => {
   assert.equal(builtIn.apkUrl, patched.apkUrl);
   assert.equal(builtIn.demoUrl, patched.demoUrl);
 });
+
+test("the old repository link is replaced, and the showcase record exists under the new name", () => {
+  const repo = migrations.find((m) => m.id === "2026-12-gulf-limousine-repo");
+  const next = repo.apply([{ name: "Gulf Limousine", github: "https://github.com/zaydaly05/Gulf_Limousine_App", tag: "Mobile App" }]);
+  assert.deepEqual(next, [{ name: "Gulf Limousine", github: "https://github.com/zaydaly05/gulfLimousineApp", tag: "Mobile App" }]);
+  assert.equal(repo.apply([{ name: "Gulf Limousine", github: "https://github.com/zaydaly05/other" }]), null);
+  const manifest = require("../scripts/showcase/showcase-manifest.json");
+  assert.equal(manifest.projects.gulfLimousineApp.screenshots.length, 10);
+});
